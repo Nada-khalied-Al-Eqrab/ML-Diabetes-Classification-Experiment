@@ -1,7 +1,7 @@
 # Collaboration Agreement & Workflow
 
 **Project:** A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset  
-**Collaborators:** Nada Khaled Said & Dr. Zeinab Ezz  
+**Collaborators:** Nada Khaled & Dr. Zeinab Ezz  
 **Context:** Cairo University — Experimental Machine Learning Research Practice (2026)
 
 ---

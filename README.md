@@ -101,7 +101,7 @@ To eliminate data leakage, partitioning (`random_state=42`, `stratify=y`) was pe
 
 ## 👩‍💻 Authors
 
-* **Nada Khaled Said** — *Cairo University*  
+* **Nada Khaled** — *Cairo University*  
   [![YouTube](https://img.shields.io/badge/YouTube-NadaAlEaqrab-FF0000?logo=youtube&logoColor=white)](https://youtube.com/@NadaAlEaqrab)
   [![Medium](https://img.shields.io/badge/Medium-@nada--al--eaqrab-000000?logo=medium&logoColor=white)](https://medium.com/@nada-al-eaqrab)
   [![Telegram](https://img.shields.io/badge/Telegram-Nada__Al__Eaqrab-26A5E4?logo=telegram&logoColor=white)](https://t.me/Nada_Al_Eaqrab)

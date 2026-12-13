@@ -1,45 +1,38 @@
-# Collaboration Agreement & Workflow (`COLLABORATION.md`)
+# Collaboration Agreement & Workflow
 
 **Project:** A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset  
-**Collaborators:** Nada Khaled Said & Zeinab Ezz  
-**Institution Context:** Cairo University (Experimental Research Practice — 2026)
+**Collaborators:** Nada Khaled Said & Dr. Zeinab Ezz  
+**Context:** Cairo University — Experimental Machine Learning Research Practice (2026)
 
 ---
 
-## 1. Purpose of This Document
-This file defines how **Nada Khaled Said** and **Zeinab Ezz** collaborate on experiments, documentation, code updates, and repository artifacts so that all changes remain traceable, consistent, and aligned with the experimental scope of the project.
+## 1. Purpose
+This document establishes a clear, collaborative workflow between **Nada Khaled Said** and **Dr. Zeinab Ezz** for managing experiments, code updates, manuscript revisions, and repository files so that every version stays consistent and traceable.
 
 ---
 
-## 2. Roles & Responsibilities
-* **Shared Responsibilities:**
-  * Reviewing experimental findings, tables, figures, and methodological limitations before updating the paper or repository.
-  * Ensuring full consistency between the paper (`PDF`), executed notebook (`Colab` / `.ipynb` / `.py`), exported metrics (`diabetes_model_comparison.csv`), and web documentation (`index.html`).
-  * Maintaining clear attribution and academic transparency (explicitly noting that this is an experimental study on `proc_pima_2_withheader.csv` with 394 records, not a clinical diagnostic tool).
-* **Code & Reproducibility Tracking:**
-  * Any change to preprocessing (`SimpleImputer`, `StandardScaler`), train-test split settings (`80:20`, `random_state=42`, `stratify=y`), or model parameters (`LogisticRegression`, `DecisionTreeClassifier`, `RandomForestClassifier`) should be documented in commit messages or notebook notes.
-* **Paper & Documentation Review:**
-  * Both collaborators verify metric values, confusion matrix counts, and class encoding (`-1` and `+1`) prior to sharing or submitting drafts.
+## 2. Shared Standards & Responsibilities
+* **Data & Experimental Integrity:**
+  * All reported findings remain tied to the working dataset (`proc_pima_2_withheader.csv`, 394 records, binary outcome `-1` and `+1`) and the documented 80:20 stratified split (`random_state=42`).
+  * Any modification to preprocessing pipelines (`SimpleImputer`, `StandardScaler`), model parameters (`LogisticRegression`, `DecisionTreeClassifier`, `RandomForestClassifier`), or evaluation metrics must be clearly noted.
+* **Cross-Artifact Consistency:**
+  * Before finalizing any update, both collaborators verify that numbers, tables, confusion matrices, and charts match across the research paper (`PDF`), executed Colab notebook (`PDF` / `.ipynb` / `.py`), exported results (`diabetes_model_comparison.csv`), and the web documentation (`index.html`).
+* **Scope & Transparency:**
+  * Both collaborators uphold the experimental scope of the work—presenting it as a controlled comparative research exercise rather than a clinically validated diagnostic tool.
 
 ---
 
-## 3. Repository & File Guidelines
-* **Core Project Artifacts:**
-  * Research paper PDF
-  * Executed Colab notebook PDF and source `.ipynb` / `.py` files
-  * Working dataset (`proc_pima_2_withheader.csv`) and results summary (`diabetes_model_comparison.csv`)
-  * Interactive documentation (`index.html`), `README.md`, and `LICENSE.md`
-* **Naming & Version Hygiene:**
-  * Avoid duplicate or ambiguous filenames when publishing final versions to the repository.
-  * Clearly note if a new dataset version or cross-validation experiment is added in future iterations.
+## 3. Repository & File Management
+* Keep core files clearly organized in the repository root:
+  * `README.md` (project overview and setup)
+  * `LICENSE.md` (copyright and usage terms)
+  * `COLLABORATION.md` (collaboration guidelines)
+  * `index.html` (interactive documentation and live charts)
+  * Research paper PDF, Colab notebook PDF, `.ipynb`, `.py`, and `.csv` files
+* Avoid uploading conflicting duplicate filenames when updating an existing artifact.
 
 ---
 
-## 4. Communication & Decision-Making
-* Major structural edits to the manuscript, conclusions, or public repository files are agreed upon by both collaborators.
-* Minor formatting, typo fixes, or documentation improvements can be applied directly and noted clearly in the update summary.
-
----
-
-## 5. Academic & Ethical Note
-This collaboration covers an experimental research-methods study for educational and analytical practice. Neither collaborator represents the outputs or models in this repository as clinically validated medical advice or diagnostic software.
+## 4. Review & Decision Workflow
+* **Major Changes:** Structural edits to the paper, new experiments, or changes to core conclusions are reviewed and agreed upon together.
+* **Routine Improvements:** Typo fixes, formatting polish, and documentation clarity updates can be applied directly with a clear note explaining what changed.

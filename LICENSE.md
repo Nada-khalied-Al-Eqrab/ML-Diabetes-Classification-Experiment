@@ -1,6 +1,6 @@
 # Copyright and License Notice
 
-Copyright (c) 2026 Nada Khaled Said and Zeinab Ezz. All rights reserved.
+Copyright (c) 2026 Nada Khaled  and Zeinab Ezz. All rights reserved.
 
 ## Scope of Rights
 

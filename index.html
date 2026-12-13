@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Documentation | Comparative ML Study on Diabetes Classification</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for Interactive Canvas Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1f5f9;
+            --navy-primary: #0f172a;
+            --indigo-accent: #1d4ed8;
+            --indigo-soft: #eff6ff;
+            --teal-accent: #0d9488;
+            --teal-soft: #f0fdfa;
+            --amber-accent: #d97706;
+            --amber-soft: #fffbeb;
+            --rose-accent: #e11d48;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 35px -10px rgba(29, 78, 216, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Subtle Interactive Network Canvas Background */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Top Institutional Affiliation Bar */
+        .institution-bar {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.75rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logos-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .logo-slot {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-subtle);
+            padding: 0.45rem 0.9rem;
+            border-radius: 10px;
+            border: 1px dashed #cbd5e1;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .logo-slot:hover {
+            border-color: var(--indigo-accent);
+            background: var(--indigo-soft);
+        }
+
+        .logo-slot img {
+            width: 38px;
+            height: 38px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .logo-placeholder {
+            width: 38px;
+            height: 38px;
+            background: var(--indigo-soft);
+            color: var(--indigo-accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+        }
+
+        .disclaimer-pill {
+            background: var(--amber-soft);
+            color: #92400e;
+            border: 1px solid #fde68a;
+            padding: 0.4rem 0.95rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Sticky Glass Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.85rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--navy-primary);
+        }
+
+        .nav-brand span.dot {
+            width: 10px;
+            height: 10px;
+            background: var(--indigo-accent);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.15);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--indigo-accent);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4.5rem 6% 3rem;
+            max-width: 1240px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--indigo-soft);
+            color: var(--indigo-accent);
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            margin-bottom: 1.4rem;
+            border: 1px solid rgba(29, 78, 216, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--navy-primary);
+            margin-bottom: 1.2rem;
+            max-width: 980px;
+            margin-inline: auto;
+        }
+
+        .hero-abstract {
+            max-width: 820px;
+            margin: 0 auto 2.2rem;
+            color: var(--text-secondary);
+            font-size: 1.03rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.7rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            transition: all 0.25s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--navy-primary);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+        }
+
+        .btn-primary:hover {
+            background: var(--indigo-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+        }
+
+        .btn-secondary {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border-color: var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--indigo-accent);
+            color: var(--indigo-accent);
+            transform: translateY(-2px);
+        }
+
+        /* KPI Strip */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            max-width: 1180px;
+            margin: 2rem auto 4rem;
+            padding: 0 6%;
+        }
+
+        .kpi-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--indigo-accent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .kpi-card:hover::before {
+            opacity: 1;
+        }
+
+        .kpi-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy-primary);
+        }
+
+        .kpi-label {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+            margin-top: 0.25rem;
+        }
+
+        /* General Sections */
+        section {
+            padding: 4.5rem 6%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-eyebrow {
+            color: var(--indigo-accent);
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .section-header h3 {
+            font-size: 1.95rem;
+            font-weight: 800;
+            color: var(--navy-primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+        }
+
+        /* Methodology Cards */
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pipeline-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.75rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: #cbd5e1;
+        }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.1rem;
+        }
+
+        .step-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            background: var(--indigo-soft);
+            color: var(--indigo-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .step-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+
+        .pipeline-card h4 {
+            font-size: 1.08rem;
+            margin-bottom: 0.5rem;
+            color: var(--navy-primary);
+        }
+
+        .pipeline-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Interactive Charts */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+            gap: 1.75rem;
+        }
+
+        @media (max-width: 600px) {
+            .charts-grid { grid-template-columns: 1fr; }
+        }
+
+        .chart-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 18px;
+            padding: 1.6rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--bg-subtle);
+        }
+
+        .chart-card-header h4 {
+            font-size: 1.05rem;
+            color: var(--navy-primary);
+        }
+
+        .chart-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .canvas-box {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Confusion Matrices */
+        .cm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cm-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.25s;
+        }
+
+        .cm-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+        }
+
+        .cm-table th, .cm-table td {
+            padding: 0.75rem;
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+
+        .cm-table th {
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .cell-tn { background: #eff6ff; color: #1e40af; font-weight: 700; }
+        .cell-tp { background: #f0fdfa; color: #0f766e; font-weight: 700; }
+        .cell-fp { background: #fff1f2; color: #be123c; }
+        .cell-fn { background: #fffbeb; color: #b45309; }
+
+        /* Comparison Data Table */
+        .table-wrapper {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow-x: auto;
+            margin-top: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        table.metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        table.metrics-table th, table.metrics-table td {
+            padding: 1rem 1.4rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        table.metrics-table th {
+            background: var(--bg-subtle);
+            color: var(--navy-primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        table.metrics-table td {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.92rem;
+        }
+
+        table.metrics-table td:first-child {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            color: var(--navy-primary);
+        }
+
+        .pill-top {
+            background: var(--teal-soft);
+            color: var(--teal-accent);
+            border: 1px solid rgba(13, 148, 136, 0.25);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 50px;
+            margin-left: 6px;
+        }
+
+        /* Repository / Files Hub */
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .file-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s ease;
+        }
+
+        .file-card:hover {
+            border-color: var(--indigo-accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .file-top {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .file-badge-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .bg-pdf { background: #fff1f2; color: var(--rose-accent); }
+        .bg-csv { background: var(--teal-soft); color: var(--teal-accent); }
+        .bg-code { background: var(--indigo-soft); color: var(--indigo-accent); }
+
+        .file-meta h4 {
+            font-size: 1rem;
+            color: var(--navy-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .file-meta p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .file-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.3rem;
+        }
+
+        .btn-xs {
+            padding: 0.5rem 0.9rem;
+            font-size: 0.83rem;
+            border-radius: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Limitations & Scope Callout */
+        .limitations-box {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-left: 5px solid var(--amber-accent);
+            border-radius: 14px;
+            padding: 1.8rem;
+            margin-top: 3rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .limitations-box h4 {
+            color: var(--navy-primary);
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .limitations-box ul {
+            padding-left: 1.3rem;
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .limitations-box li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Researchers Section */
+        .researcher-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-md);
+        }
+
+        .avatar-circle {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--navy-primary), var(--indigo-accent));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .social-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-pill {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            border: 1px solid var(--border-light);
+            transition: all 0.2s;
+        }
+
+        .social-pill:hover {
+            background: var(--navy-primary);
+            color: #ffffff;
+            border-color: var(--navy-primary);
+        }
+
+        /* Preview Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-window {
+            background: var(--bg-surface);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 860px;
+            max-height: 82vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-top {
+            padding: 1rem 1.5rem;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-code-area {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            background: #0f172a;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+            padding: 2.2rem 6%;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Institutional Affiliation & Experimental Disclaimer Bar -->
+    <div class="institution-bar">
+        <div class="logos-group">
+            <!-- Cairo University Logo Slot -->
+            <label class="logo-slot" title="Click to upload Cairo University Logo">
+                <input type="file" accept="image/*" hidden onchange="handleLogoUpload(this, 'cu-logo')">
+                <div class="logo-placeholder" id="cu-logo-icon">
+                    <i class="fa-solid fa-landmark"></i>
+                </div>
+                <img id="cu-logo" style="display:none;" alt="Cairo University Logo">
+                <div>
+                    <div style="font-weight: 700; font-size: 0.85rem; color: var(--navy-primary);">Cairo University</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">Click to attach university logo</div>
+                </div>
+            </label>
+
+            <!-- Faculty Logo Slot -->
+            <label class="logo-slot" title="Click to upload Faculty Logo">
+                <input type="file" accept="image/*" hidden onchange="handleLogoUpload(this, 'fac-logo')">
+                <div class="logo-placeholder" id="fac-logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <img id="fac-logo" style="display:none;" alt="Faculty Logo">
+                <div>
+                    <div style="font-weight: 700; font-size: 0.85rem; color: var(--navy-primary);">Faculty / Department</div>
+                    <div style="font-size: 0.72rem; color: var(--text-muted);">Click to attach faculty logo</div>
+                </div>
+            </label>
+        </div>
+
+        <div class="disclaimer-pill">
+            <i class="fa-solid fa-flask-vial"></i>
+            <span>Experimental Research Practice • Not for Clinical Diagnosis or Publication</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-brand">
+            <span class="dot"></span>
+            <span>ML Diabetes Benchmark • Research Archive</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#abstract">Abstract</a></li>
+            <li><a href="#methodology">Methodology</a></li>
+            <li><a href="#results">Interactive Results</a></li>
+            <li><a href="#repository">Files & Datasets</a></li>
+            <li><a href="#authors">Researchers</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero reveal" id="abstract">
+        <div class="hero-badge">
+            <i class="fa-solid fa-microscope"></i> Supervised Machine Learning Comparative Study
+        </div>
+        <h1>A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset</h1>
+        <p class="hero-abstract">
+            This controlled empirical study evaluates <strong>Logistic Regression</strong>, <strong>Decision Tree</strong>, and <strong>Random Forest</strong> on the processed working file <code>proc_pima_2_withheader.csv</code> (394 records, 8 clinical predictors, binary outcome encoded as <code>-1</code> and <code>+1</code>). Using an 80:20 stratified split and leakage-free median imputation pipelines, the study examines the trade-offs between positive-case sensitivity and precision without claiming clinical diagnostic validity.
+        </p>
+        <div class="hero-actions">
+            <a href="#repository" class="btn btn-primary">
+                <i class="fa-solid fa-folder-open"></i> Access Project Files (6 Artifacts)
+            </a>
+            <a href="#results" class="btn btn-secondary">
+                <i class="fa-solid fa-chart-area"></i> Explore Live Canvas Charts
+            </a>
+        </div>
+    </header>
+
+    <!-- KPI Metrics Grid -->
+    <div class="kpi-grid reveal">
+        <div class="kpi-card">
+            <div class="kpi-value" data-target="394">0</div>
+            <div class="kpi-label">Working Dataset Records</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value" data-target="8">0</div>
+            <div class="kpi-label">Numerical Clinical Predictors</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value" data-target="78.48">0</div>
+            <div class="kpi-label">Top Test Accuracy (%)</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-value" data-target="0.8687">0</div>
+            <div class="kpi-label">Highest ROC-AUC (Random Forest)</div>
+        </div>
+    </div>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">Experimental Workflow</span>
+            <h3>Methodology & Reproducible Pipeline</h3>
+            <p>Implemented in Python (Google Colab) using Scikit-learn pipelines to prevent data leakage between training and held-out testing partitions.</p>
+        </div>
+
+        <div class="pipeline-grid">
+            <div class="pipeline-card">
+                <div class="step-header">
+                    <div class="step-icon"><i class="fa-solid fa-database"></i></div>
+                    <span class="step-badge">STEP 01</span>
+                </div>
+                <h4>Data Audit & Encoding</h4>
+                <p>Verified 394 non-null, duplicate-free records with target distribution of <strong>263 Negative (-1)</strong> (66.75%) and <strong>131 Positive (+1)</strong> (33.25%).</p>
+            </div>
+
+            <div class="pipeline-card">
+                <div class="step-header">
+                    <div class="step-icon"><i class="fa-solid fa-filter"></i></div>
+                    <span class="step-badge">STEP 02</span>
+                </div>
+                <h4>Invalid Zero Handling</h4>
+                <p>Detected 1 implausible zero in <code>Glucose</code> and 1 in <code>Insulin</code>; converted to <code>NaN</code> while preserving valid zeros in <code>Pregnancies</code>.</p>
+            </div>
+
+            <div class="pipeline-card">
+                <div class="step-header">
+                    <div class="step-icon"><i class="fa-solid fa-code-branch"></i></div>
+                    <span class="step-badge">STEP 03</span>
+                </div>
+                <h4>Stratified 80:20 Split</h4>
+                <p>Partitioned prior to imputation (<code>random_state=42</code>) into <strong>315 training</strong> (210 neg / 105 pos) and <strong>79 testing</strong> (53 neg / 26 pos) instances.</p>
+            </div>
+
+            <div class="pipeline-card">
+                <div class="step-header">
+                    <div class="step-icon"><i class="fa-solid fa-gears"></i></div>
+                    <span class="step-badge">STEP 04</span>
+                </div>
+                <h4>Model Pipelines</h4>
+                <p>Applied <code>SimpleImputer(median)</code> across all classifiers, adding <code>StandardScaler</code> exclusively to Logistic Regression (<code>max_iter=1000</code>).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results & Live Canvas Visualizations -->
+    <section id="results" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">Empirical Findings</span>
+            <h3>Interactive Results & Canvas Visualizations</h3>
+            <p>Dynamic visualizations rendered directly from the test-set evaluation metrics and exported CSV outputs.</p>
+        </div>
+
+        <div class="charts-grid">
+            <!-- Chart 1: Target Class Distribution -->
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <h4>Target Class Distribution (n = 394)</h4>
+                    <span class="chart-tag">Outcome: -1 vs +1</span>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="classDistCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Multi-Metric Comparison -->
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <h4>Classifier Performance Metrics</h4>
+                    <span class="chart-tag">Test Set (n = 79)</span>
+                </div>
+                <div class="canvas-box">
+                    <canvas id="metricsBarCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: ROC Curves -->
+            <div class="chart-card" style="grid-column: 1 / -1;">
+                <div class="chart-card-header">
+                    <h4>Receiver Operating Characteristic (ROC) Curve Comparison</h4>
+                    <span class="chart-tag">RF: 0.8687 | LR: 0.8512 | DT: 0.6749</span>
+                </div>
+                <div class="canvas-box" style="height: 350px;">
+                    <canvas id="rocCurveCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confusion Matrices -->
+        <div style="margin-top: 3rem;">
+            <h4 style="text-align: center; font-size: 1.35rem; color: var(--navy-primary);">Test-Set Confusion Matrices (53 Negative / 26 Positive)</h4>
+            <div class="cm-grid">
+                <!-- Logistic Regression -->
+                <div class="cm-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h5 style="font-size: 1.05rem; color: var(--indigo-accent);">Logistic Regression</h5>
+                        <span class="chart-tag">Recall: 61.54%</span>
+                    </div>
+                    <table class="cm-table">
+                        <tr>
+                            <th>Actual \ Pred</th>
+                            <th>Neg (-1)</th>
+                            <th>Pos (+1)</th>
+                        </tr>
+                        <tr>
+                            <th>Neg (-1)</th>
+                            <td class="cell-tn">46 (TN)</td>
+                            <td class="cell-fp">7 (FP)</td>
+                        </tr>
+                        <tr>
+                            <th>Pos (+1)</th>
+                            <td class="cell-fn">10 (FN)</td>
+                            <td class="cell-tp">16 (TP)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Decision Tree -->
+                <div class="cm-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h5 style="font-size: 1.05rem; color: var(--amber-accent);">Decision Tree</h5>
+                        <span class="chart-tag">Acc: 72.15%</span>
+                    </div>
+                    <table class="cm-table">
+                        <tr>
+                            <th>Actual \ Pred</th>
+                            <th>Neg (-1)</th>
+                            <th>Pos (+1)</th>
+                        </tr>
+                        <tr>
+                            <th>Neg (-1)</th>
+                            <td class="cell-tn">43 (TN)</td>
+                            <td class="cell-fp">10 (FP)</td>
+                        </tr>
+                        <tr>
+                            <th>Pos (+1)</th>
+                            <td class="cell-fn">12 (FN)</td>
+                            <td class="cell-tp">14 (TP)</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Random Forest -->
+                <div class="cm-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <h5 style="font-size: 1.05rem; color: var(--teal-accent);">Random Forest</h5>
+                        <span class="chart-tag">Prec: 76.47%</span>
+                    </div>
+                    <table class="cm-table">
+                        <tr>
+                            <th>Actual \ Pred</th>
+                            <th>Neg (-1)</th>
+                            <th>Pos (+1)</th>
+                        </tr>
+                        <tr>
+                            <th>Neg (-1)</th>
+                            <td class="cell-tn">49 (TN)</td>
+                            <td class="cell-fp">4 (FP)</td>
+                        </tr>
+                        <tr>
+                            <th>Pos (+1)</th>
+                            <td class="cell-fn">13 (FN)</td>
+                            <td class="cell-tp">13 (TP)</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Numerical Summary Table -->
+        <div class="table-wrapper">
+            <table class="metrics-table">
+                <thead>
+                    <tr>
+                        <th>Classifier Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>ROC-AUC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Logistic Regression</td>
+                        <td>0.7848 <span class="pill-top">Tied Best</span></td>
+                        <td>0.6957</td>
+                        <td>0.6154 <span class="pill-top">Best</span></td>
+                        <td>0.6531 <span class="pill-top">Best</span></td>
+                        <td>0.8512</td>
+                    </tr>
+                    <tr>
+                        <td>Decision Tree</td>
+                        <td>0.7215</td>
+                        <td>0.5833</td>
+                        <td>0.5385</td>
+                        <td>0.5600</td>
+                        <td>0.6749</td>
+                    </tr>
+                    <tr>
+                        <td>Random Forest</td>
+                        <td>0.7848 <span class="pill-top">Tied Best</span></td>
+                        <td>0.7647 <span class="pill-top">Best</span></td>
+                        <td>0.5000</td>
+                        <td>0.6047</td>
+                        <td>0.8687 <span class="pill-top">Best</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Methodological Scope & Limitations -->
+        <div class="limitations-box">
+            <h4><i class="fa-solid fa-circle-exclamation" style="color: var(--amber-accent);"></i> Methodological Scope & Study Limitations</h4>
+            <ul>
+                <li><strong>Dataset Provenance:</strong> The working file contains 394 records rather than the canonical 768-record Pima benchmark; findings apply strictly to this supplied file.</li>
+                <li><strong>Single Hold-Out Partition:</strong> Evaluated on a single 80:20 split (26 positive test instances) without cross-validation, hyperparameter tuning, or class-weight adjustment.</li>
+                <li><strong>Non-Clinical Scope:</strong> Intended strictly as an empirical research-methods exercise and must not be interpreted as a clinically validated diagnostic tool.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Files & Artifacts Repository -->
+    <section id="repository" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">Open Artifacts</span>
+            <h3>Project Documentation & Downloadable Files</h3>
+            <p>Inspect or download the complete research manuscript, executed notebook exports, source scripts, and CSV datasets.</p>
+        </div>
+
+        <div class="files-grid">
+            <!-- 1. Research Paper PDF -->
+            <div class="file-card">
+                <div class="file-top">
+                    <div class="file-badge-icon bg-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="file-meta">
+                        <h4>Experimental Research Paper (PDF)</h4>
+                        <p>Full manuscript covering Abstract, Related Work, Methodology, Results, and Limitations.</p>
+                    </div>
+                </div>
+                <div class="file-btns">
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset_3.pdf" target="_blank" class="btn btn-secondary btn-xs">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View PDF
+                    </a>
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset_3.pdf" download class="btn btn-primary btn-xs">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Colab Notebook PDF -->
+            <div class="file-card">
+                <div class="file-top">
+                    <div class="file-badge-icon bg-pdf"><i class="fa-solid fa-file-lines"></i></div>
+                    <div class="file-meta">
+                        <h4>Executed Colab Report (PDF)</h4>
+                        <p>Complete notebook printout with inline code blocks, output tables, and figures.</p>
+                    </div>
+                </div>
+                <div class="file-btns">
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset .ipynb - Colab_2.pdf" target="_blank" class="btn btn-secondary btn-xs">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View PDF
+                    </a>
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset .ipynb - Colab_2.pdf" download class="btn btn-primary btn-xs">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Working Dataset CSV -->
+            <div class="file-card">
+                <div class="file-top">
+                    <div class="file-badge-icon bg-csv"><i class="fa-solid fa-table"></i></div>
+                    <div class="file-meta">
+                        <h4>Working Dataset (CSV)</h4>
+                        <p><code>proc_pima_2_withheader.csv</code> — 394 records × 9 columns (<code>-1</code> / <code>+1</code> encoded).</p>
+                    </div>
+                </div>
+                <div class="file-btns">
+                    <button onclick="showModal('dataset')" class="btn btn-secondary btn-xs">
+                        <i class="fa-solid fa-eye"></i> Preview Rows
+                    </button>
+                    <a href="proc_pima_2_withheader.csv" download class="btn btn-primary btn-xs">
+                        <i class="fa-solid fa-download"></i> Download CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- 4. Comparison Results CSV -->
+            <div class="file-card">
+                <div class="file-top">
+                    <div class="file-badge-icon bg-csv"><i class="fa-solid fa-chart-simple"></i></div>
+                    <div class="file-meta">
+                        <h4>Evaluation Metrics Output (CSV)</h4>
+                        <p><code>diabetes_model_comparison.csv</code> — Exported summary table of all 5 metrics.</p>
+                    </div>
+                </div>
+                <div class="file-btns">
+                    <button onclick="showModal('results')" class="btn btn-secondary btn-xs">
+                        <i class="fa-solid fa-eye"></i> Preview CSV
+                    </button>
+                    <a href="diabetes_model_comparison.csv" download class="btn btn-primary btn-xs">
+                        <i class="fa-solid fa-download"></i> Download CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- 5. Python Script -->
+            <div class="file-card">
+                <div class="file-top">
+                    <div class="file-badge-icon bg-code"><i class="fa-brands fa-python"></i></div>
+                    <div class="file-meta">
+                        <h4>Python Source Script (.py)</h4>
+                        <p>Clean, standalone Python implementation ready for local execution.</p>
+                    </div>
+                </div>
+                <div class="file-btns">
+                    <button onclick="showModal('code')" class="btn btn-secondary btn-xs">
+                        <i class="fa-solid fa-code"></i> Inspect Code
+                    </button>
+                    <a href="a_comparative_experimental_study_of_machine_learning_algorithms_for_diabetes_classification_using_the_pima_indians_diabetes_dataset_.py" download class="btn btn-primary btn-xs">
+                        <i class="fa-solid fa-download"></i> Download .py
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. Jupyter Notebook -->
+            <div class="file-card">
+                <div class="file-top">
+                    <div class="file-badge-icon bg-code"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="file-meta">
+                        <h4>Jupyter / Colab Notebook (.ipynb)</h4>
+                        <p>Interactive notebook file containing cell-by-cell execution structure.</p>
+                    </div>
+                </div>
+                <div class="file-btns">
+                    <button onclick="showModal('code')" class="btn btn-secondary btn-xs">
+                        <i class="fa-solid fa-code"></i> Inspect Snippet
+                    </button>
+                    <a href="A_Comparative_Experimental_Study_of_Machine_Learning_Algorithms_for_Diabetes_Classification_Using_the_Pima_Indians_Diabetes_Dataset_.ipynb" download class="btn btn-primary btn-xs">
+                        <i class="fa-solid fa-download"></i> Download .ipynb
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Researchers Profile Section -->
+    <section id="authors" class="reveal">
+        <div class="section-header">
+            <span class="section-eyebrow">Research Team</span>
+            <h3>About the Authors</h3>
+        </div>
+
+        <div class="researcher-card">
+            <div class="avatar-circle">NK</div>
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                    <h4 style="font-size: 1.4rem; color: var(--navy-primary);">Nada Khaled Said</h4>
+                    <span style="background: var(--indigo-soft); color: var(--indigo-accent); padding: 3px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 700;">Software Engineer & CS Educator • M.Sc. Preparatory Researcher</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 0.6rem; font-size: 0.96rem;">
+                    Software engineer and computer science educator specializing in classical machine learning, data science workflows, and accessible technical instruction. Co-authored with <strong>Zeinab Ezz</strong> at <strong>Cairo University</strong>.
+                </p>
+
+                <div class="social-row">
+                    <a href="https://youtube.com/@NadaAlEaqrab" target="_blank" class="social-pill"><i class="fa-brands fa-youtube" style="color: #dc2626;"></i> YouTube</a>
+                    <a href="https://medium.com/@nada-al-eaqrab" target="_blank" class="social-pill"><i class="fa-brands fa-medium"></i> Medium</a>
+                    <a href="https://t.me/Nada_Al_Eaqrab" target="_blank" class="social-pill"><i class="fa-brands fa-telegram" style="color: #0284c7;"></i> Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Experimental Machine Learning Documentation Archive</strong> • Cairo University (2026)</p>
+        <p style="margin-top: 4px; font-size: 0.82rem;">All code, datasets, and visual artifacts are documented for academic transparency and reproducibility.</p>
+    </footer>
+
+    <!-- Modal for Code & Data Preview -->
+    <div class="modal-overlay" id="previewModal" onclick="if(event.target === this) hideModal()">
+        <div class="modal-window">
+            <div class="modal-top">
+                <h4 id="modalHeading" style="font-size: 1rem; color: var(--navy-primary);">File Preview</h4>
+                <button onclick="hideModal()" style="background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--text-secondary);">&times;</button>
+            </div>
+            <div class="modal-code-area" id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Logo Upload Preview
+        function handleLogoUpload(input, imgId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(imgId);
+                    const icon = document.getElementById(imgId + '-icon');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    if (icon) icon.style.display = 'none';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // 2. Scroll Reveal & KPI Counter Animation
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    if (entry.target.classList.contains('kpi-grid')) {
+                        document.querySelectorAll('.kpi-value').forEach(el => {
+                            const target = parseFloat(el.getAttribute('data-target'));
+                            const isDecimal = target % 1 !== 0;
+                            const duration = 1400;
+                            const start = performance.now();
+
+                            function step(now) {
+                                const progress = Math.min((now - start) / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                const val = target * eased;
+                                el.innerText = isDecimal ? val.toFixed(4) : Math.floor(val);
+                                if (progress < 1) requestAnimationFrame(step);
+                                else el.innerText = target;
+                            }
+                            requestAnimationFrame(step);
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(section => revealObserver.observe(section));
+
+        // 3. Real Interactive Canvas Charts (Chart.js)
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#475569';
+
+        // Chart 1: Outcome Class Distribution
+        new Chart(document.getElementById('classDistCanvas'), {
+            type: 'bar',
+            data: {
+                labels: ['Non-Diabetic (-1) [66.75%]', 'Diabetic (+1) [33.25%]'],
+                datasets: [{
+                    label: 'Patient Count',
+                    data: [263, 131],
+                    backgroundColor: ['rgba(29, 78, 216, 0.85)', 'rgba(13, 148, 136, 0.85)'],
+                    borderRadius: 8,
+                    barThickness: 65
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 1600, easing: 'easeOutQuart' },
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#f1f5f9' }, title: { display: true, text: 'Number of Patients' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 2: Multi-Metric Comparison
+        new Chart(document.getElementById('metricsBarCanvas'), {
+            type: 'bar',
+            data: {
+                labels: ['Accuracy', 'Precision', 'Recall', 'F1-Score', 'ROC-AUC'],
+                datasets: [
+                    {
+                        label: 'Logistic Regression',
+                        data: [0.7848, 0.6957, 0.6154, 0.6531, 0.8512],
+                        backgroundColor: '#1d4ed8',
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Decision Tree',
+                        data: [0.7215, 0.5833, 0.5385, 0.5600, 0.6749],
+                        backgroundColor: '#d97706',
+                        borderRadius: 5
+                    },
+                    {
+                        label: 'Random Forest',
+                        data: [0.7848, 0.7647, 0.5000, 0.6047, 0.8687],
+                        backgroundColor: '#0d9488',
+                        borderRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 1800, easing: 'easeOutQuart' },
+                scales: {
+                    y: { min: 0.4, max: 1.0, grid: { color: '#f1f5f9' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 3: ROC Curve Comparison
+        new Chart(document.getElementById('rocCurveCanvas'), {
+            type: 'line',
+            data: {
+                datasets: [
+                    {
+                        label: 'Random Forest (AUC = 0.87)',
+                        data: [{x:0,y:0},{x:0,y:0.31},{x:0.02,y:0.38},{x:0.08,y:0.38},{x:0.08,y:0.69},{x:0.11,y:0.77},{x:0.23,y:0.77},{x:0.34,y:0.92},{x:0.72,y:0.92},{x:0.72,y:1},{x:1,y:1}],
+                        borderColor: '#0d9488',
+                        backgroundColor: 'rgba(13, 148, 136, 0.08)',
+                        borderWidth: 2.8,
+                        stepped: true,
+                        fill: true,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Logistic Regression (AUC = 0.85)',
+                        data: [{x:0,y:0},{x:0,y:0.19},{x:0.02,y:0.27},{x:0.04,y:0.42},{x:0.09,y:0.54},{x:0.15,y:0.77},{x:0.17,y:0.85},{x:0.28,y:0.85},{x:0.32,y:0.92},{x:0.75,y:0.92},{x:0.88,y:1},{x:1,y:1}],
+                        borderColor: '#1d4ed8',
+                        borderWidth: 2.8,
+                        stepped: true,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Decision Tree (AUC = 0.67)',
+                        data: [{x:0,y:0}, {x:0.189,y:0.5385}, {x:1,y:1}],
+                        borderColor: '#d97706',
+                        borderWidth: 2.4,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Random Classifier (Baseline)',
+                        data: [{x:0,y:0}, {x:1,y:1}],
+                        borderColor: '#94a3b8',
+                        borderDash: [6, 6],
+                        borderWidth: 1.8,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { type: 'linear', min: 0, max: 1, title: { display: true, text: 'False Positive Rate (1 - Specificity)' }, grid: { color: '#f1f5f9' } },
+                    y: { min: 0, max: 1, title: { display: true, text: 'True Positive Rate (Sensitivity)' }, grid: { color: '#f1f5f9' } }
+                }
+            }
+        });
+
+        // 4. Preview Modal Logic
+        const previewSnippets = {
+            dataset: `Diabetes,times_pregnant,glucose_conc,Diastolic_BP,Triceps_thk,2_hr_insulin,BMI,Pedigree,Age
+1,6,148,72,35,0,33.6,0.627,50
+-1,1,89,66,23,94,28.1,0.167,21
+1,0,137,40,35,168,43.1,2.288,33
+1,3,78,50,32,88,31.0,0.248,26
+1,2,197,70,45,543,30.5,0.158,53
+...
+# Summary: 394 rows x 9 columns | Negative (-1): 263 | Positive (+1): 131`,
+            results: `Model,Accuracy,Precision,Recall,F1-Score,ROC-AUC
+Logistic Regression,0.7848,0.6957,0.6154,0.6531,0.8512
+Decision Tree,0.7215,0.5833,0.5385,0.5600,0.6749
+Random Forest,0.7848,0.7647,0.5000,0.6047,0.8687`,
+            code: `# Leakage-Free Preprocessing & Classification Pipelines
+lr_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('scaler', StandardScaler()),
+    ('model', LogisticRegression(max_iter=1000, random_state=42))
+])
+
+dt_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('model', DecisionTreeClassifier(random_state=42))
+])
+
+rf_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('model', RandomForestClassifier(n_estimators=100, random_state=42))
+])
+
+# 80:20 Stratified Train-Test Partition (315 Train / 79 Test)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)`
+        };
+
+        function showModal(type) {
+            const titles = {
+                dataset: 'Sample Preview — proc_pima_2_withheader.csv',
+                results: 'Exported Results — diabetes_model_comparison.csv',
+                code: 'Pipeline Implementation — Python / Scikit-learn'
+            };
+            document.getElementById('modalHeading').innerText = titles[type];
+            document.getElementById('modalContent').innerText = previewSnippets[type];
+            document.getElementById('previewModal').style.display = 'flex';
+        }
+
+        function hideModal() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        // 5. Subtle Academic Node Network Canvas Background
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let nodes = [];
+
+        function initCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            nodes = Array.from({ length: 32 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                r: Math.random() * 2 + 1
+            }));
+        }
+
+        window.addEventListener('resize', initCanvas);
+        initCanvas();
+
+        function drawNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < nodes.length; i++) {
+                let n = nodes[i];
+                n.x += n.vx;
+                n.y += n.vy;
+                if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+                if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+                ctx.fillStyle = 'rgba(29, 78, 216, 0.14)';
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                for (let j = i + 1; j < nodes.length; j++) {
+                    let m = nodes[j];
+                    let dist = Math.hypot(n.x - m.x, n.y - m.y);
+                    if (dist < 140) {
+                        ctx.strokeStyle = `rgba(29, 78, 216, ${0.07 * (1 - dist / 140)})`;
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(n.x, n.y);
+                        ctx.lineTo(m.x, m.y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(drawNetwork);
+        }
+        drawNetwork();
+    </script>
+</body>
+</html>

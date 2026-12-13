@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق البحث التجريبي | دراسة مقارنة لخوارزميات تصنيف السكري</title>
+    
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for Real Animated Canvas Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #0ea5e9;
+            --accent-glow: rgba(14, 165, 233, 0.25);
+            --emerald: #10b981;
+            --amber: #f59e0b;
+            --rose: #f43f5e;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(148, 163, 184, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%);
+        }
+
+        /* Animated Background Particles Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .nav-brand i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Institutional Header Bar (Logos) */
+        .institution-bar {
+            background: rgba(30, 41, 59, 0.5);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-slot {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(15, 23, 42, 0.6);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            border: 1px dashed rgba(14, 165, 233, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo-slot:hover {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.1);
+        }
+
+        .logo-slot img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .logo-placeholder {
+            width: 45px;
+            height: 45px;
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .experimental-badge {
+            background: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4.5rem 5% 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.12);
+            color: var(--accent);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(14, 165, 233, 0.3);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            direction: ltr;
+        }
+
+        .hero p {
+            max-width: 820px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #0284c7);
+            color: white;
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(30, 41, 59, 0.8);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(14, 165, 233, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Strip */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 2rem auto 4rem;
+            padding: 0 5%;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+
+        /* Sections General */
+        section {
+            padding: 4rem 5%;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Methodology Timeline */
+        .pipeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .pipeline-step {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .pipeline-step:hover {
+            border-color: var(--emerald);
+            transform: translateY(-5px);
+        }
+
+        .step-num {
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.04);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--emerald);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Charts Container */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 600px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .chart-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .chart-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            height: 310px;
+            width: 100%;
+        }
+
+        /* Confusion Matrices Grid */
+        .cm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .cm-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .cm-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cm-table td, .cm-table th {
+            padding: 0.9rem;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .cm-tn { background: rgba(14, 165, 233, 0.25); color: #38bdf8; font-weight: 700; }
+        .cm-tp { background: rgba(16, 185, 129, 0.25); color: #34d399; font-weight: 700; }
+        .cm-fp { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+        .cm-fn { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
+
+        /* Results Table */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        table.results-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        table.results-table th, table.results-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table.results-table th {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .badge-best {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Files & Downloads Section */
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .file-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .file-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .file-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-pdf { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+        .icon-code { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
+        .icon-csv { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Researcher Card */
+        .author-card {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 24px;
+            padding: 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .author-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--emerald));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.8rem;
+            color: white;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-main);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .social-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Modal for Live Code & Data Preview */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal-content {
+            background: var(--secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            padding: 1.2rem 1.5rem;
+            background: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.88rem;
+            direction: ltr;
+            text-align: left;
+            background: #0b1120;
+            color: #e2e8f0;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 5%;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">
+            <i class="fa-solid fa-dna"></i>
+            <span>توثيق البحث التجريبي | ML Diabetes Study</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#overview">نظرة عامة</a></li>
+            <li><a href="#methodology">المنهجية</a></li>
+            <li><a href="#charts">النتائج والرسومات</a></li>
+            <li><a href="#files">الملفات والتحميل</a></li>
+            <li><a href="#researchers">عن الباحثات</a></li>
+        </ul>
+    </nav>
+
+    <!-- Institutional Logos & Disclaimer Bar -->
+    <div class="institution-bar">
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <!-- Cairo University Logo Slot -->
+            <label class="logo-slot" title="اضغط لإضافة شعار جامعة القاهرة">
+                <input type="file" accept="image/*" hidden onchange="previewLogo(this, 'uni-logo')">
+                <div class="logo-placeholder" id="uni-logo-box">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <img id="uni-logo" style="display:none;" alt="Cairo University Logo">
+                <div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">جامعة القاهرة</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">اضغط لإرفاق الشعار</div>
+                </div>
+            </label>
+
+            <!-- Faculty Logo Slot -->
+            <label class="logo-slot" title="اضغط لإضافة شعار الكلية">
+                <input type="file" accept="image/*" hidden onchange="previewLogo(this, 'fac-logo')">
+                <div class="logo-placeholder" id="fac-logo-box">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <img id="fac-logo" style="display:none;" alt="Faculty Logo">
+                <div>
+                    <div style="font-weight: 700; font-size: 0.9rem;">شعار الكلية / القسم</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">اضغط لإرفاق الشعار</div>
+                </div>
+            </label>
+        </div>
+
+        <div class="experimental-badge">
+            <i class="fa-solid fa-flask"></i>
+            <span>دراسة تجريبية للممارسة البحثية (غير معدّة للنشر أو التشخيص السريري)</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero reveal" id="overview">
+        <div class="hero-tag">توثيق مشروع تعلم الآلة التطبيقي • 2026</div>
+        <h1>دراسة تجريبية مقارنة لخوارزميات تعلم الآلة في تصنيف مرض السكري باستخدام بيانات Pima Indians</h1>
+        <h2>A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset</h2>
+        <p>
+            يهدف هذا المشروع إلى إجراء مقارنة تجريبية محكومة بين ثلاث خوارزميات تصنيف تقليدية (Logistic Regression، Decision Tree، وRandom Forest) على ملف البيانات المعالج <code>proc_pima_2_withheader.csv</code>، مع توثيق كامل لخطوات المعالجة، المقاييس الإحصائية، والقيود المنهجية بشفافية تامة.
+        </p>
+        <div class="hero-actions">
+            <a href="#files" class="btn btn-primary">
+                <i class="fa-solid fa-folder-open"></i> استعراض وتحميل الملفات (6 ملفات)
+            </a>
+            <a href="#charts" class="btn btn-outline">
+                <i class="fa-solid fa-chart-line"></i> الرسومات البيانية التفاعلية
+            </a>
+        </div>
+    </header>
+
+    <!-- Key Metrics Strip -->
+    <div class="stats-grid reveal">
+        <div class="stat-card">
+            <div class="stat-number" data-target="394">0</div>
+            <div class="stat-label">إجمالي السجلات (Records)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" data-target="8">0</div>
+            <div class="stat-label">متغيرات التنبؤ السريرية</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" data-target="78.48">0</div>
+            <div class="stat-label">أعلى دقة محققة (Accuracy %)</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" data-target="0.8687">0</div>
+            <div class="stat-label">أعلى قيمة ROC-AUC (Random Forest)</div>
+        </div>
+    </div>
+
+    <!-- Methodology Section -->
+    <section id="methodology" class="reveal">
+        <div class="section-header">
+            <h3>منهجية التجربة وخطوات التنفيذ</h3>
+            <p>تم بناء خط معالجة (Pipeline) موحد في بيئة Google Colab باستخدام مكتبة Scikit-learn لضمان عدم تسرب البيانات (Data Leakage).</p>
+        </div>
+
+        <div class="pipeline-grid">
+            <div class="pipeline-step">
+                <span class="step-num">01</span>
+                <div class="step-icon"><i class="fa-solid fa-database"></i></div>
+                <h4>فحص البيانات وتسميتها</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.5rem;">
+                    تحليل 394 سجلاً خالياً من التكرار، مع ترميز الفئة السالبة بـ <strong>(-1)</strong> بعدد 263 حالة (66.75%) والموجبة بـ <strong>(+1)</strong> بعدد 131 حالة (33.25%).
+                </p>
+            </div>
+
+            <div class="pipeline-step">
+                <span class="step-num">02</span>
+                <div class="step-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <h4>معالجة الأصفار غير المنطقية</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.5rem;">
+                    اكتشاف قيمة صفرية واحدة في <code>Glucose</code> وأخرى في <code>Insulin</code>، وتحويلهما إلى <code>NaN</code> للتعويض بالوسيط (Median Imputation).
+                </p>
+            </div>
+
+            <div class="pipeline-step">
+                <span class="step-num">03</span>
+                <div class="step-icon"><i class="fa-solid fa-code-branch"></i></div>
+                <h4>التقسيم الطبقي (80:20)</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.5rem;">
+                    تقسيم البيانات باستخدام <code>stratify=y</code> و<code>random_state=42</code> إلى 315 سجل تدريب و79 سجل اختبار قبل تطبيق أي معالجة إحصائية.
+                </p>
+            </div>
+
+            <div class="pipeline-step">
+                <span class="step-num">04</span>
+                <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+                <h4>تدريب النماذج الثلاثة</h4>
+                <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 0.5rem;">
+                    تطبيق <code>StandardScaler</code> حصرياً لـ Logistic Regression، بينما دُرّب Decision Tree وRandom Forest (100 شجرة) على البيانات الخام المعوضة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Charts Section -->
+    <section id="charts" class="reveal">
+        <div class="section-header">
+            <h3>النتائج والرسومات البيانية الحية (Canvas)</h3>
+            <p>رسومات تفاعلية مستمدة مباشرة من مخرجات التجربة وملف <code>diabetes_model_comparison.csv</code>.</p>
+        </div>
+
+        <div class="charts-grid">
+            <!-- Chart 1: Outcome Distribution -->
+            <div class="chart-box">
+                <div class="chart-title">
+                    <span>توزيع الفئات في البيانات (394 سجل)</span>
+                    <span style="font-size: 0.8rem; color: var(--accent);">Outcome (-1 vs +1)</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="distChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Models Metrics Comparison -->
+            <div class="chart-box">
+                <div class="chart-title">
+                    <span>مقارنة مقاييس الأداء الشاملة</span>
+                    <span style="font-size: 0.8rem; color: var(--emerald);">Test Set (n=79)</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="metricsChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: ROC Curve Simulation on Canvas -->
+            <div class="chart-box" style="grid-column: 1 / -1;">
+                <div class="chart-title">
+                    <span>منحنى خصائص التشغيل للمستقبل (ROC Curve Comparison)</span>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">RF AUC = 0.8687 | LR AUC = 0.8512 | DT AUC = 0.6749</span>
+                </div>
+                <div class="canvas-wrapper" style="height: 350px;">
+                    <canvas id="rocChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confusion Matrices -->
+        <h4 style="text-align: center; font-size: 1.4rem; margin-top: 3rem;">مصفوفات الارتباك (Confusion Matrices) على مجموعة الاختبار (79 حالة)</h4>
+        <div class="cm-grid">
+            <!-- LR Matrix -->
+            <div class="cm-card">
+                <h5 style="color: #38bdf8; font-size: 1.1rem;">Logistic Regression</h5>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">أعلى حساسية (Recall = 61.54%)</p>
+                <table class="cm-table">
+                    <tr>
+                        <th>الفعلي \ المتوقع</th>
+                        <th>سالب (-1)</th>
+                        <th>موجب (+1)</th>
+                    </tr>
+                    <tr>
+                        <th>سالب (-1)</th>
+                        <td class="cm-tn">46 (TN)</td>
+                        <td class="cm-fp">7 (FP)</td>
+                    </tr>
+                    <tr>
+                        <th>موجب (+1)</th>
+                        <td class="cm-fn">10 (FN)</td>
+                        <td class="cm-tp">16 (TP)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- DT Matrix -->
+            <div class="cm-card">
+                <h5 style="color: #fbbf24; font-size: 1.1rem;">Decision Tree</h5>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">أقل أداء عام (Accuracy = 72.15%)</p>
+                <table class="cm-table">
+                    <tr>
+                        <th>الفعلي \ المتوقع</th>
+                        <th>سالب (-1)</th>
+                        <th>موجب (+1)</th>
+                    </tr>
+                    <tr>
+                        <th>سالب (-1)</th>
+                        <td class="cm-tn">43 (TN)</td>
+                        <td class="cm-fp">10 (FP)</td>
+                    </tr>
+                    <tr>
+                        <th>موجب (+1)</th>
+                        <td class="cm-fn">12 (FN)</td>
+                        <td class="cm-tp">14 (TP)</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- RF Matrix -->
+            <div class="cm-card">
+                <h5 style="color: #34d399; font-size: 1.1rem;">Random Forest</h5>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">أعلى دقة إيجابية (Precision = 76.47%)</p>
+                <table class="cm-table">
+                    <tr>
+                        <th>الفعلي \ المتوقع</th>
+                        <th>سالب (-1)</th>
+                        <th>موجب (+1)</th>
+                    </tr>
+                    <tr>
+                        <th>سالب (-1)</th>
+                        <td class="cm-tn">49 (TN)</td>
+                        <td class="cm-fp">4 (FP)</td>
+                    </tr>
+                    <tr>
+                        <th>موجب (+1)</th>
+                        <td class="cm-fn">13 (FN)</td>
+                        <td class="cm-tp">13 (TP)</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- Detailed Results Table -->
+        <div class="table-container">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>النموذج (Model)</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>ROC-AUC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Logistic Regression</strong></td>
+                        <td>0.7848 <span class="badge-best">الأعلى</span></td>
+                        <td>0.6957</td>
+                        <td>0.6154 <span class="badge-best">الأعلى</span></td>
+                        <td>0.6531 <span class="badge-best">الأعلى</span></td>
+                        <td>0.8512</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Decision Tree</strong></td>
+                        <td>0.7215</td>
+                        <td>0.5833</td>
+                        <td>0.5385</td>
+                        <td>0.5600</td>
+                        <td>0.6749</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Random Forest</strong></td>
+                        <td>0.7848 <span class="badge-best">الأعلى</span></td>
+                        <td>0.7647 <span class="badge-best">الأعلى</span></td>
+                        <td>0.5000</td>
+                        <td>0.6047</td>
+                        <td>0.8687 <span class="badge-best">الأعلى</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Files & Downloads Section -->
+    <section id="files" class="reveal">
+        <div class="section-header">
+            <h3>مستودع ملفات المشروع والتحميل المباشر</h3>
+            <p>جميع الملفات المرفقة بالتجربة متاحة للاستعراض أو التحميل المباشر للتحقق من القابلية للتكرار (Reproducibility).</p>
+        </div>
+
+        <div class="files-grid">
+            <!-- File 1: Research Paper PDF -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon icon-pdf"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div>
+                        <h4>الورقة البحثية التجريبية (PDF)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">توثيق كامل للمقدمة، الدراسات السابقة، المنهجية، والقيود.</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset_3.pdf" target="_blank" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-eye"></i> فتح PDF
+                    </a>
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset_3.pdf" download class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-download"></i> تحميل
+                    </a>
+                </div>
+            </div>
+
+            <!-- File 2: Colab Notebook PDF -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon icon-pdf"><i class="fa-solid fa-file-lines"></i></div>
+                    <div>
+                        <h4>تقرير الكود والمخرجات (Colab PDF)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">نسخة PDF من نوتبوك Colab بالمخرجات والجداول والرسومات.</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset .ipynb - Colab_2.pdf" target="_blank" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-eye"></i> فتح PDF
+                    </a>
+                    <a href="A Comparative Experimental Study of Machine Learning Algorithms for Diabetes Classification Using the Pima Indians Diabetes Dataset .ipynb - Colab_2.pdf" download class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-download"></i> تحميل
+                    </a>
+                </div>
+            </div>
+
+            <!-- File 3: Dataset CSV -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon icon-csv"><i class="fa-solid fa-table"></i></div>
+                    <div>
+                        <h4>قاعدة البيانات المستخدمة (CSV)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);"><code>proc_pima_2_withheader.csv</code> (394 سجل × 9 أعمدة).</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button onclick="openPreview('dataset')" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i> معاينة عينة
+                    </button>
+                    <a href="proc_pima_2_withheader.csv" download class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-download"></i> تحميل CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- File 4: Results CSV -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon icon-csv"><i class="fa-solid fa-chart-simple"></i></div>
+                    <div>
+                        <h4>ملف نتائج المقارنة (CSV)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);"><code>diabetes_model_comparison.csv</code> المصدّر من الكود.</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button onclick="openPreview('results')" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-magnifying-glass"></i> معاينة
+                    </button>
+                    <a href="diabetes_model_comparison.csv" download class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-download"></i> تحميل CSV
+                    </a>
+                </div>
+            </div>
+
+            <!-- File 5: Python Script -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon icon-code"><i class="fa-brands fa-python"></i></div>
+                    <div>
+                        <h4>الكود البرمجي المصدري (.py)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">ملف بايثون جاهز للتشغيل المباشر في أي بيئة محلية.</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button onclick="openPreview('code')" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-code"></i> استعراض الكود
+                    </button>
+                    <a href="a_comparative_experimental_study_of_machine_learning_algorithms_for_diabetes_classification_using_the_pima_indians_diabetes_dataset_.py" download class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-download"></i> تحميل .py
+                    </a>
+                </div>
+            </div>
+
+            <!-- File 6: Jupyter Notebook -->
+            <div class="file-card">
+                <div class="file-header">
+                    <div class="file-icon icon-code"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div>
+                        <h4>ملف Google Colab (.ipynb)</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-muted);">نوتبوك Jupyter التفاعلي بجميع الخلايا البرمجية.</p>
+                    </div>
+                </div>
+                <div class="file-actions">
+                    <button onclick="openPreview('code')" class="btn btn-outline btn-sm">
+                        <i class="fa-solid fa-eye"></i> معاينة
+                    </button>
+                    <a href="A_Comparative_Experimental_Study_of_Machine_Learning_Algorithms_for_Diabetes_Classification_Using_the_Pima_Indians_Diabetes_Dataset_.ipynb" download class="btn btn-primary btn-sm">
+                        <i class="fa-solid fa-download"></i> تحميل .ipynb
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Researchers Section -->
+    <section id="researchers" class="reveal">
+        <div class="section-header">
+            <h3>فريق العمل البحثي</h3>
+            <p>توثيق أكاديمي ضمن الدراسات التمهيدية وتطبيقات تعلم الآلة وعلوم البيانات.</p>
+        </div>
+
+        <div class="author-card">
+            <div class="author-avatar">NK</div>
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <h4 style="font-size: 1.5rem; font-weight: 800;">ندى خالد سعيد (Nada Khaled Said)</h4>
+                    <span style="background: rgba(14, 165, 233, 0.2); color: var(--accent); padding: 2px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">باحثة ماجستير تمهيدي • مهندسة برمجيات</span>
+                </div>
+                <p style="color: var(--text-muted); margin-top: 0.6rem;">
+                    مهندسة برمجيات ومُحاضِرة في علوم الحاسب، مهتمة بتطبيقات تعلم الآلة الكلاسيكي (Classical Machine Learning)، تحليل البيانات الطبية، وتبسيط مفاهيم البرمجة والذكاء الاصطناعي للجميع.
+                </p>
+                <p style="color: var(--emerald); font-size: 0.9rem; margin-top: 0.5rem; font-weight: 600;">
+                    <i class="fa-solid fa-user-group"></i> بالمشاركة مع: زينب عز (Zeinab Ezz) — جامعة القاهرة
+                </p>
+
+                <div class="social-links">
+                    <a href="https://youtube.com/@NadaAlEaqrab" target="_blank" class="social-btn"><i class="fa-brands fa-youtube" style="color:#ff0000;"></i> YouTube</a>
+                    <a href="https://medium.com/@nada-al-eaqrab" target="_blank" class="social-btn"><i class="fa-brands fa-medium"></i> Medium</a>
+                    <a href="https://t.me/Nada_Al_Eaqrab" target="_blank" class="social-btn"><i class="fa-brands fa-telegram" style="color:#38bdf8;"></i> Telegram</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 توثيق الدراسة التجريبية لمقارنة خوارزميات تصنيف السكري • جميع الحقوق محفوظة لفريق البحث.</p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">ملاحظة: هذه الصفحة مخصصة لأغراض التوثيق الأكاديمي والعرض العلمي للتجربة فقط.</p>
+    </footer>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="previewModal" onclick="if(event.target === this) closePreview()">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modalTitle" style="font-family: 'Cairo', sans-serif;">معاينة الملف</h4>
+                <button onclick="closePreview()" style="background: none; border: none; color: white; font-size: 1.4rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Logo Upload Preview Handler
+        function previewLogo(input, imgId) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById(imgId);
+                    const box = document.getElementById(imgId + '-box');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    if (box) box.style.display = 'none';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // 2. Scroll Reveal & Number Counter Animation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate numbers if stats-grid
+                    if (entry.target.classList.contains('stats-grid')) {
+                        document.querySelectorAll('.stat-number').forEach(counter => {
+                            const target = parseFloat(counter.getAttribute('data-target'));
+                            const isFloat = target % 1 !== 0;
+                            const duration = 1500;
+                            const startTime = performance.now();
+
+                            function update(currentTime) {
+                                const elapsed = currentTime - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const currentVal = target * progress;
+                                counter.innerText = isFloat ? currentVal.toFixed(4) : Math.floor(currentVal);
+                                if (progress < 1) requestAnimationFrame(update);
+                                else counter.innerText = target;
+                            }
+                            requestAnimationFrame(update);
+                        });
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // 3. Real Animated Charts via Chart.js (Canvas)
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'Cairo';
+
+        // Chart 1: Outcome Distribution
+        new Chart(document.getElementById('distChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Non-Diabetic (-1) [66.75%]', 'Diabetic (+1) [33.25%]'],
+                datasets: [{
+                    label: 'عدد المرضى (Number of Patients)',
+                    data: [263, 131],
+                    backgroundColor: ['rgba(14, 165, 233, 0.7)', 'rgba(244, 63, 94, 0.7)'],
+                    borderColor: ['#0ea5e9', '#f43f5e'],
+                    borderWidth: 2,
+                    borderRadius: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 1800, easing: 'easeOutQuart' },
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, grid: { color: 'rgba(148, 163, 184, 0.1)' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 2: Models Comparison
+        new Chart(document.getElementById('metricsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Accuracy', 'Precision', 'Recall', 'F1-Score', 'ROC-AUC'],
+                datasets: [
+                    {
+                        label: 'Logistic Regression',
+                        data: [0.7848, 0.6957, 0.6154, 0.6531, 0.8512],
+                        backgroundColor: 'rgba(14, 165, 233, 0.8)',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Decision Tree',
+                        data: [0.7215, 0.5833, 0.5385, 0.5600, 0.6749],
+                        backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Random Forest',
+                        data: [0.7848, 0.7647, 0.5000, 0.6047, 0.8687],
+                        backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: { duration: 2000, easing: 'easeOutBounce' },
+                scales: {
+                    y: { min: 0.4, max: 1.0, grid: { color: 'rgba(148, 163, 184, 0.1)' } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Chart 3: ROC Curve Comparison
+        new Chart(document.getElementById('rocChart'), {
+            type: 'line',
+            data: {
+                datasets: [
+                    {
+                        label: 'Random Forest (AUC = 0.87)',
+                        data: [{x:0,y:0},{x:0,y:0.31},{x:0.02,y:0.38},{x:0.08,y:0.38},{x:0.08,y:0.69},{x:0.11,y:0.77},{x:0.23,y:0.77},{x:0.34,y:0.92},{x:0.72,y:0.92},{x:0.72,y:1},{x:1,y:1}],
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                        borderWidth: 3,
+                        stepped: true,
+                        fill: true,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Logistic Regression (AUC = 0.85)',
+                        data: [{x:0,y:0},{x:0,y:0.19},{x:0.02,y:0.27},{x:0.04,y:0.42},{x:0.09,y:0.54},{x:0.15,y:0.77},{x:0.17,y:0.85},{x:0.28,y:0.85},{x:0.32,y:0.92},{x:0.75,y:0.92},{x:0.88,y:1},{x:1,y:1}],
+                        borderColor: '#0ea5e9',
+                        borderWidth: 3,
+                        stepped: true,
+                        pointRadius: 3
+                    },
+                    {
+                        label: 'Decision Tree (AUC = 0.67)',
+                        data: [{x:0,y:0}, {x:0.189,y:0.5385}, {x:1,y:1}],
+                        borderColor: '#f59e0b',
+                        borderWidth: 2.5,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Random Classifier (AUC = 0.50)',
+                        data: [{x:0,y:0}, {x:1,y:1}],
+                        borderColor: '#64748b',
+                        borderDash: [6, 6],
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { type: 'linear', min: 0, max: 1, title: { display: true, text: 'False Positive Rate (FPR)' }, grid: { color: 'rgba(148, 163, 184, 0.1)' } },
+                    y: { min: 0, max: 1, title: { display: true, text: 'True Positive Rate (TPR)' }, grid: { color: 'rgba(148, 163, 184, 0.1)' } }
+                }
+            }
+        });
+
+        // 4. Live Preview Modal Content
+        const previews = {
+            dataset: `Diabetes,times_pregnant,glucose_conc,Diastolic_BP,Triceps_thk,2_hr_insulin,BMI,Pedigree,Age
+1,6,148,72,35,0,33.6,0.627,50
+-1,1,89,66,23,94,28.1,0.167,21
+1,0,137,40,35,168,43.1,2.288,33
+1,3,78,50,32,88,31.0,0.248,26
+1,2,197,70,45,543,30.5,0.158,53
+... (Total: 394 records | Negative (-1): 263 | Positive (+1): 131)`,
+            results: `Model,Accuracy,Precision,Recall,F1-Score,ROC-AUC
+Logistic Regression,0.7848,0.6957,0.6154,0.6531,0.8512
+Decision Tree,0.7215,0.5833,0.5385,0.5600,0.6749
+Random Forest,0.7848,0.7647,0.5000,0.6047,0.8687`,
+            code: `# Preprocessing & Model Training Pipelines
+lr_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('scaler', StandardScaler()),
+    ('model', LogisticRegression(max_iter=1000, random_state=42))
+])
+
+dt_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('model', DecisionTreeClassifier(random_state=42))
+])
+
+rf_pipeline = Pipeline([
+    ('imputer', SimpleImputer(strategy='median')),
+    ('model', RandomForestClassifier(n_estimators=100, random_state=42))
+])
+
+# 80:20 Stratified Split (315 Train / 79 Test)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)`
+        };
+
+        function openPreview(type) {
+            const titles = {
+                dataset: 'معاينة أول 5 صفوف من proc_pima_2_withheader.csv',
+                results: 'محتوى ملف النتائج diabetes_model_comparison.csv',
+                code: 'مقتطف من الكود البرمجي (Scikit-learn Pipelines)'
+            };
+            document.getElementById('modalTitle').innerText = titles[type];
+            document.getElementById('modalBody').innerText = previews[type];
+            document.getElementById('previewModal').style.display = 'flex';
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = 'none';
+        }
+
+        // 5. Subtle Interactive Background Canvas Particles
+        const bgCanvas = document.getElementById('bg-canvas');
+        const ctx = bgCanvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        for (let i = 0; i < 45; i++) {
+            particles.push({
+                x: Math.random() * bgCanvas.width,
+                y: Math.random() * bgCanvas.height,
+                r: Math.random() * 2 + 0.5,
+                dx: (Math.random() - 0.5) * 0.4,
+                dy: (Math.random() - 0.5) * 0.4
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            ctx.fillStyle = 'rgba(14, 165, 233, 0.35)';
+            particles.forEach(p => {
+                p.x += p.dx;
+                p.y += p.dy;
+                if (p.x < 0 || p.x > bgCanvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > bgCanvas.height) p.dy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+</body>
+</html>
